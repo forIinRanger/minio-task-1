@@ -1,0 +1,47 @@
+name: Autograding Tests
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  checks: write
+  actions: read
+  contents: read
+
+jobs:
+  autograding:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Go
+        uses: actions/setup-go@v5
+        with:
+          go-version: '1.22'
+          cache: true
+
+      - name: Start MinIO via Docker Compose
+        run: docker compose up -d
+
+      - name: Wait for MinIO to be healthy
+        run: |
+          for i in {1..30}; do
+            if curl -sf http://localhost:9000/minio/health/live; then
+              echo "MinIO is ready"
+              exit 0
+            fi
+            echo "Waiting for MinIO... ($i/30)"
+            sleep 2
+          done
+          echo "MinIO did not become ready in time"
+          docker compose logs
+          exit 1
+
+      - name: Download Go dependencies
+        run: go mod download
+
+      - name: Run autograding tests
+        uses: education/autograding@v1

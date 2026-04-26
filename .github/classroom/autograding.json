@@ -1,0 +1,54 @@
+{
+  "tests": [
+    {
+      "name": "NewClient — создание клиента",
+      "setup": "",
+      "run": "go test -v -run TestNewClient ./tests/",
+      "input": "",
+      "output": "",
+      "comparison": "included",
+      "timeout": 1,
+      "points": 10
+    },
+    {
+      "name": "CreateBucket — создание bucket",
+      "setup": "",
+      "run": "go test -v -run TestCreateBucket ./tests/",
+      "input": "",
+      "output": "",
+      "comparison": "included",
+      "timeout": 2,
+      "points": 20
+    },
+    {
+      "name": "UploadFile + DownloadFile — загрузка и скачивание",
+      "setup": "",
+      "run": "go test -v -run TestUploadAndDownloadFile ./tests/",
+      "input": "",
+      "output": "",
+      "comparison": "included",
+      "timeout": 2,
+      "points": 30
+    },
+    {
+      "name": "ListObjects — список объектов",
+      "setup": "",
+      "run": "go test -v -run TestListObjects ./tests/",
+      "input": "",
+      "output": "",
+      "comparison": "included",
+      "timeout": 2,
+      "points": 20
+    },
+    {
+      "name": "DeleteObject — удаление объекта",
+      "setup": "",
+      "run": "go test -v -run TestDeleteObject ./tests/",
+      "input": "",
+      "output": "",
+      "comparison": "included",
+      "timeout": 2,
+      "points": 20
+    }
+  ]
+}
